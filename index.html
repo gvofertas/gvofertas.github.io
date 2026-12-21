@@ -100,7 +100,7 @@ footer p{margin:0 0 8px}
   ];
   const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const row = p => `<li data-k="${esc((p.n+' '+p.nome+' '+p.info).toLowerCase())}">
-    <a class="item" href="${esc(p.link)}" rel="noopener sponsored" target="_blank">
+    <a class="item" data-goatcounter-click="clique-${esc(p.n)}" data-goatcounter-title="#${esc(p.n)} ${esc(p.nome)}" href="${esc(p.link)}" rel="noopener sponsored" target="_blank">
       <span class="num">#${esc(p.n)}</span>
       <span class="txt"><strong>${esc(p.nome)}</strong><small>${esc(p.info)}</small></span>
       <span class="go" aria-hidden="true">›</span>
@@ -119,5 +119,6 @@ footer p{margin:0 0 8px}
   });
 }
 </script>
+<script data-goatcounter="https://gvofertas.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
