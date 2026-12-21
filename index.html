@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GV Ofertas</title>
+<meta name="claude:search" content="Página de links da GV Ofertas no estilo link na bio: achadinhos do Mercado Livre numerados (#001, #002...) com busca por número, e cursos online da Hotmart. Visual verde-limão sobre preto.">
+<meta name="description" content="Links da GV Ofertas: digite o número do vídeo e abra o produto. Achadinhos mais vendidos do Mercado Livre e cursos selecionados.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#141414;--line:#262626;--ink:#f4f4f0;--mute:#a3a3a0;--lime:#C6FF3C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 40px}
+header{text-align:center;padding:34px 0 18px}
+.logo{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:#000;border:2px solid var(--lime);display:grid;place-content:center;box-shadow:0 0 60px rgba(198,255,60,.2)}
+.logo b{display:block;color:var(--lime);font-weight:900;font-size:44px;line-height:.85;letter-spacing:-.06em}
+.logo span{display:block;color:var(--lime);font-weight:900;font-size:10px;letter-spacing:.06em;margin-top:5px}
+h1{font-weight:900;font-size:26px;letter-spacing:-.03em;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 4px}
+.ig{color:var(--mute);font-size:14px;text-decoration:none}
+.ig:hover{color:var(--lime)}
+.search{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0}
+.search label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+.search input{width:100%;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px Inter,system-ui,sans-serif;padding:0 16px}
+.search input:focus-visible{outline:3px solid var(--lime);outline-offset:1px}
+h2{font-weight:900;font-size:20px;letter-spacing:-.02em;margin:26px 0 12px}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none;transition:border-color .15s}
+.item:hover{border-color:var(--lime)}
+.item:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.num{flex:none;width:58px;height:42px;border-radius:10px;background:var(--lime);color:#0a0a0a;font-weight:900;display:grid;place-items:center;font-size:16px;letter-spacing:-.02em}
+.txt{flex:1}
+.txt strong{display:block;font-weight:700;line-height:1.25}
+.txt small{color:var(--mute);font-size:13px}
+.go{flex:none;color:var(--lime);font-weight:900;font-size:20px}
+.empty{color:var(--mute);text-align:center;padding:16px 0;display:none}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;color:var(--mute);font-size:13px}
+footer p{margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true"><b>gv</b><span>OFERTAS</span></div>
+    <h1>GV Ofertas</h1>
+    <p class="lead">Viu o produto no vídeo? Digite o número e abra o link.</p>
+    <a class="ig" href="https://www.instagram.com/gvofertas.br/" rel="noopener">@gvofertas.br</a>
+  </header>
+
+  <div class="search">
+    <label for="q">Número do vídeo ou nome do produto</label>
+    <input id="q" type="search" inputmode="search" placeholder="Ex.: 001 ou ventilador" autocomplete="off">
+  </div>
+
+  <main>
+    <h2>Achadinhos (Mercado Livre)</h2>
+    <ul class="list" id="produtos"></ul>
+    <h2>Cursos (Hotmart)</h2>
+    <ul class="list" id="cursos"></ul>
+    <p class="empty" id="vazio">Nenhum link com esse número ainda.</p>
+  </main>
+
+  <footer>
+    <p>Transparência: sou afiliado dos produtos desta página. Se você comprar pelo link, eu recebo uma comissão e o preço para você é o mesmo.</p>
+    <p>Preços, estoque e avaliações mudam o tempo todo: confira na página do vendedor antes de comprar. Pagamento, entrega e devolução são feitos pelo Mercado Livre ou pela Hotmart.</p>
+    <p>GV Ofertas · <a href="https://www.instagram.com/gvofertas.br/" rel="noopener">@gvofertas.br</a></p>
+  </footer>
+</div>
+
+<script>
+{
+  // Novo produto: acrescente {n:'016', nome:'...', info:'...', link:'https://meli.la/...'} no fim da lista.
+  const produtos = [
+    {n:'001', nome:'Mini ventilador soprador turbo sem fio', info:'Calor e churrasco', link:'https://meli.la/1owADyZ'},
+    {n:'002', nome:'Soprador Woosh recarregável', info:'Acende churrasqueira e limpa', link:'https://meli.la/2T14Ugz'},
+    {n:'003', nome:'Maçarico gourmet com regulagem', info:'Ceia e churrasco', link:'https://meli.la/1AVR9Wj'},
+    {n:'004', nome:'Garrafa térmica inox 800 ml', info:'Verão, praia e academia', link:'https://meli.la/118cwDi'},
+    {n:'005', nome:'Carrinho controle remoto Rally 4x4', info:'Presente', link:'https://meli.la/2fkinCa'},
+    {n:'006', nome:'Kit 100 blocos magnéticos', info:'Presente para crianças', link:'https://meli.la/1G1mUQm'},
+    {n:'007', nome:'Patinete infantil 3 rodas com LED', info:'Presente', link:'https://meli.la/2TTLdhw'},
+    {n:'008', nome:'Compressor de ar portátil digital', info:'Viagem de férias', link:'https://meli.la/1DJb4rw'},
+    {n:'009', nome:'Scanner automotivo OBD2 Bluetooth', info:'Carro', link:'https://meli.la/2qhCaPi'},
+    {n:'010', nome:'Quebra-sol para para-brisa', info:'Calor no carro', link:'https://meli.la/1VDvuSA'},
+    {n:'011', nome:'Lavadora lava-jato portátil 2 baterias', info:'Carro e casa', link:'https://meli.la/1woMFK6'},
+    {n:'012', nome:'Projetor portátil Android Wi-Fi', info:'Cinema em casa', link:'https://meli.la/2WRy98X'},
+    {n:'013', nome:'Cozedor de ovos elétrico 7 ovos', info:'Cozinha', link:'https://meli.la/2ELjCje'},
+    {n:'014', nome:'Mini mixer espumador recarregável', info:'Café cremoso', link:'https://meli.la/2ELC6rp'},
+    {n:'015', nome:'Escova secadora Britânia 4 em 1', info:'Cabelo', link:'https://meli.la/1cLnNPh'}
+  ];
+  const cursos = [
+    {n:'C01', nome:'Curso de Manicure, com Faby Cardoso', info:'Do zero ao profissional · garantia de 7 dias', link:'https://go.hotmart.com/C109067284A'}
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const row = p => `<li data-k="${esc((p.n+' '+p.nome+' '+p.info).toLowerCase())}">
+    <a class="item" href="${esc(p.link)}" rel="noopener sponsored" target="_blank">
+      <span class="num">#${esc(p.n)}</span>
+      <span class="txt"><strong>${esc(p.nome)}</strong><small>${esc(p.info)}</small></span>
+      <span class="go" aria-hidden="true">›</span>
+    </a></li>`;
+  document.getElementById('produtos').innerHTML = produtos.map(row).join('');
+  document.getElementById('cursos').innerHTML = cursos.map(row).join('');
+  const q = document.getElementById('q'), vazio = document.getElementById('vazio');
+  q.addEventListener('input', () => {
+    const t = q.value.trim().toLowerCase().replace(/^#/, '');
+    let vis = 0;
+    document.querySelectorAll('li[data-k]').forEach(li => {
+      const ok = !t || li.dataset.k.includes(t) || li.dataset.k.startsWith(t.padStart(3,'0'));
+      li.hidden = !ok; if (ok) vis++;
+    });
+    vazio.style.display = vis ? 'none' : 'block';
+  });
+}
+</script>
+</body>
+</html>
